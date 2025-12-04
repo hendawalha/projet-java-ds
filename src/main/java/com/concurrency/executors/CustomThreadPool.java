@@ -149,7 +149,8 @@ public class CustomThreadPool {
 
         ThreadPoolExecutor executor = new ThreadPoolExecutor(
                 2, 5, 60L, TimeUnit.SECONDS,
-                new LinkedBlockingQueue<>(10)
+                new LinkedBlockingQueue<>(10),
+                new ThreadPoolExecutor.CallerRunsPolicy()  // ← CORRECTION ICI
         );
 
         // Thread de monitoring
